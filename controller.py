@@ -1,6 +1,11 @@
 from ollama import chat
+
+
 from tools.calculator import calculator
 from tools.browser import browser
+from tools.python_executor import python_executor
+
+
 from tool_registry import TOOL_REGISTRY
 messages = [
     {
@@ -104,7 +109,7 @@ The user's request is complete only when every requested action has either:
 """
     }
 ]
-
+TOOLS = [calculator, browser, python_executor]
 
 def run():
 
@@ -121,14 +126,11 @@ def run():
                 "content": user
             }
         )
-
+        
         response = chat(
             model="qwen3:8b",
             messages=messages,
-            tools=[
-                calculator,
-                browser
-            ]
+            tools=TOOLS
         )
         print(response.message.tool_calls)
         messages.append(response.message)
@@ -150,8 +152,9 @@ def run():
             response = chat(
                 model="qwen3:8b",
                 messages=messages,
-                tools=[calculator, browser]
+                tools=TOOLS
             )
+            
             print(response.message.tool_calls)
             messages.append(response.message)
         print(response.message)
