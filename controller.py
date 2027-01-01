@@ -11,7 +11,7 @@ messages = [
     {
         "role": "system",
         "content": """
-You are Jarvis, an AI assistant connected to external tools.
+You are NEXORA, an AI assistant connected to external tools.
 
 =========================
 GENERAL BEHAVIOR
